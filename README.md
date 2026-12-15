@@ -89,7 +89,7 @@ Right after a push, before CI has started on the new commit, the checks line say
 - [Pull requests](bench/pr.md): `pr_glance` cut median answer time by 29% and median token usage by 26% compared with Pi's built-in tools.
 - [GitHub Actions](bench/ci.md): adding `ci_glance` to 0.1.1 cut mean answer time by 13.9%. Mean token usage fell 8.6%, but the confidence interval includes no change.
 
-See the [benchmark index](bench/README.md) for the different baselines and earlier experiments.
+See the [benchmark index](bench/README.md) for the different baselines.
 
 ## Develop
 

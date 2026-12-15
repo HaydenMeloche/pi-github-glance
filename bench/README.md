@@ -8,7 +8,3 @@
 Both benchmarks measure complete answers using the same [mock GitHub CLI](fake-gh.mjs) and [fixtures](scenarios.json). The models, questions and baselines differ, so compare each tool with its own baseline. The CI token estimate includes the possibility of no saving.
 
 Each report includes the prompts, methodology, limitations and rerun instructions. GitHub requests are simulated, but rerunning the benchmarks uses real model calls.
-
-## Earlier experiments
-
-[Local Git prototype](repo.md): why `repo_glance` was dropped after testing direct and Codemode-only access.
