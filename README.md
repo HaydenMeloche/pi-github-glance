@@ -34,7 +34,7 @@ To try it without installing: `pi -e npm:pi-pr-glance`.
 
 Ask “Why did the latest CI workflow on main fail?” `ci_glance` looks up the newest run matching optional `branch`, `commit` (full SHA) and `workflow` filters. Use `runId` instead to inspect a specific run. `repo` defaults to the current GitHub origin or accepts `owner/repo`.
 
-The result covers **one run**, not all workflows on the commit. It includes the run URL, job counts by status, pending jobs, failed steps and log excerpts for up to three failed jobs. For checks across a PR, use `pr_glance`.
+The result covers **one run**, not all workflows on the commit. It includes the run URL, job counts by status, pending and skipped job names, failed steps and log excerpts for up to three failed jobs. For checks across a PR, use `pr_glance`.
 
 ### Pull requests
 

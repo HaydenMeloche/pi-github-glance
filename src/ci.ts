@@ -48,5 +48,8 @@ export async function ciGlance(ref: Repo, selection: Selection, gh: Gh = runGh, 
 		out.push(`  ✗ ${job.name} (${job.conclusion})${step ? ` · ${step.name}` : ""} ${job.url}`, ...(logs[i] ?? []));
 	}
 	if (failed.length > logs.length) out.push(`  (logs shown for the first ${logs.length} failed jobs)`);
+	for (const job of jobs) {
+		if (job.conclusion === "skipped") out.push(`  ⊘ ${job.name} (skipped)`);
+	}
 	return out.join("\n");
 }

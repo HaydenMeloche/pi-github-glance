@@ -26,7 +26,9 @@ In 36 sessions, adding `ci_glance` reduced mean answer time by 13.9% (95% bootst
 | No matching run | 4219 / 5.21 | 4484 / 4.88 |
 | Lookup by commit SHA | 6699 / 8.08 | 4613 / 6.36 |
 
-Lookup by commit SHA saved the most because it took one agent tool call instead of two. Passing, pending and missing runs cost more tokens: the new tool adds about 143 tokens to the initial request. The build case still needed a Bash follow-up because the summary counts skipped jobs but doesn't name them. Fewer agent tool calls don't necessarily mean fewer GitHub requests.
+Lookup by commit SHA saved the most because it took one agent tool call instead of two. Passing, pending and missing runs cost more tokens: the new tool adds about 143 tokens to the initial request. Fewer agent tool calls don't necessarily mean fewer GitHub requests.
+
+**Skipped-job follow-up:** The table predates named skipped jobs. All three original build sessions used Bash after `ci_glance` to identify the skipped job. After adding names from the existing run response, all three reruns identified `test` with one `ci_glance` call and no Bash follow-up (mean 4,759 tokens / 6.30 seconds). This targeted rerun is separate from the 36 sessions above.
 
 ## Method
 

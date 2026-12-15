@@ -29,7 +29,7 @@ test("ciGlance selects one matching run and limits logs to three failed jobs", a
 		if (args[1] === "view")
 			return JSON.stringify({
 				...run,
-				jobs: [...jobs, { name: "build", status: "queued" }, { status: "completed", conclusion: "skipped" }],
+				jobs: [...jobs, { name: "build", status: "queued" }, { name: "deploy", status: "completed", conclusion: "skipped" }],
 			});
 		return "2026-01-01T00:00:00Z FAILED assertion\ncleanup noise";
 	};
@@ -42,6 +42,7 @@ test("ciGlance selects one matching run and limits logs to three failed jobs", a
 	);
 	assert.match(out, /4 failure, 1 queued, 1 skipped/);
 	assert.match(out, /build \(queued\)/);
+	assert.match(out, /⊘ deploy \(skipped\)/);
 	assert.match(out, /test4 \(failure\) · Run tests/);
 	assert.match(out, /FAILED assertion/);
 	assert.doesNotMatch(out, /cleanup noise|2026-01-01/);
