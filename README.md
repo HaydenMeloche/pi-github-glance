@@ -86,13 +86,10 @@ Right after a push, before CI has started on the new commit, the checks line say
 
 ## Benchmarks
 
-See the [GitHub Actions benchmarks](bench/glance.md) for end-to-end token usage, latency, accuracy and a comparison with GitHub MCP's capabilities.
+- [Pull requests](bench/pr.md): `pr_glance` cut median answer time by 29% and median token usage by 26% compared with Pi's built-in tools.
+- [GitHub Actions](bench/ci.md): adding `ci_glance` to 0.1.1 cut mean answer time by 13.9%. Mean token usage fell 8.6%, but the confidence interval includes no change.
 
-On six fake PRs answered against a mock GitHub CLI, `pr_glance` cut the time to an answer by 29% and tokens by 26%, and got every ready-to-merge verdict and key fact right, against 88% of verdicts and 93% of facts without it.
-
-The more there is to dig through, the bigger the saving. On the simplest fake PRs it saved 14% of tokens; on the ones whose cause was in a failing job's log, 47%. Real PRs have longer logs and more comments than the fake ones: an earlier test on three real PRs saved 52% of input tokens and 52% of time.
-
-See [`bench/README.md`](bench/README.md) for how the benchmark works, the full results, and how to rerun it.
+See the [benchmark index](bench/README.md) for the different baselines and earlier experiments.
 
 ## Develop
 
