@@ -1,24 +1,11 @@
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
+import { failedLog, type Gh, MAX_JOB_LOGS, type Repo, runGh } from "./github.ts";
 
-const exec = promisify(execFile);
+export type PrRef = Repo & { number: number };
 
-export type PrRef = { owner: string; repo: string; number: number };
-
-export type Gh = (args: string[], signal?: AbortSignal) => Promise<string>;
-
-export const runGh: Gh = async (args, signal) => {
-	const { stdout } = await exec("gh", args, { maxBuffer: 32 * 1024 * 1024, signal, timeout: 60_000 });
-	return stdout;
-};
-
-const LOG_LINES = 30;
-const LOG_CONTEXT = 3;
-const MAX_JOB_LOGS = 3;
 const COMMENT_CHARS = 300;
 const BOTS = /\[bot\]$|^(chatgpt-codex-connector|cursor|github-actions|linear-code|dependabot|renovate)$/;
 
-export function parseRef(input: string, defaultRepo?: { owner: string; repo: string }): PrRef {
+export function parseRef(input: string, defaultRepo?: Repo): PrRef {
 	const s = input.trim();
 	const url = s.match(/github\.com\/([^/]+)\/([^/]+)\/pull\/(\d+)/);
 	if (url) return { owner: url[1], repo: url[2], number: Number(url[3]) };
@@ -70,30 +57,6 @@ function normalizeChecks(nodes: any[]): Check[] {
 				}
 			: { name: n.context, state: n.state, url: n.targetUrl },
 	);
-}
-
-async function failedLog(gh: Gh, ref: PrRef, jobId: number, signal?: AbortSignal) {
-	try {
-		const raw = await gh(["api", `repos/${ref.owner}/${ref.repo}/actions/jobs/${jobId}/logs`, "--allow-escape-sequences"], signal);
-		const lines = raw
-			.split("\n")
-			.map((l) => l.replace(/^\d{4}-\d\d-\d\dT[\d:.]+Z ?/, "").replace(/\x1b\[[0-9;]*m/g, ""))
-			.filter((l) => l.trim() && !/^##\[(group|endgroup|start-action|end-action)/.test(l) && !/^Post job cleanup/.test(l));
-		const isError = (l: string) => /##\[error\]|\[ERROR\]|\berror\b|\bFAIL(ED|URE)?\b|Traceback|panic:/i.test(l);
-		let end = lines.length;
-		for (let i = lines.length - 1; i >= 0; i--) {
-			if (isError(lines[i])) {
-				end = i + 1;
-				break;
-			}
-		}
-		const window = Math.max(0, end - LOG_LINES);
-		const firstError = lines.slice(window, end).findIndex(isError);
-		const start = firstError >= 0 ? Math.max(window, window + firstError - LOG_CONTEXT) : window;
-		return lines.slice(start, end).map((l) => `      ${l.slice(0, 240)}`);
-	} catch (e: any) {
-		return [`      (couldn't fetch the log: ${String(e?.message ?? e).split("\n")[0]})`];
-	}
 }
 
 async function behindBy(gh: Gh, ref: PrRef, base: string, head: string, signal?: AbortSignal) {

@@ -1,5 +1,7 @@
 # pr_glance benchmark
 
+For `ci_glance`, see the [GitHub Actions benchmarks](glance.md).
+
 Measures what `pr_glance` changes when an agent answers "is this PR ready to merge, and if not, what's blocking it?": time, model requests, tool calls, tokens, cost, and whether the answer is right.
 
 Everything runs against a fake GitHub, so the numbers can be reproduced: every run sees the same PRs, logs and comments, with no network calls and nothing changing between runs.
@@ -86,7 +88,7 @@ Each call is logged. Calls it can't answer fail the way `gh` would, and the repo
 [`run.mjs`](run.mjs) asks the same question for every PR in two arms:
 
 - **without**: Pi with its built-in tools (bash, read and so on), so the agent uses `gh` itself
-- **with**: the same, plus `-e src/index.ts`, which adds `pr_glance`
+- **with**: the same, plus `-e src/index.ts` (the published results used 0.1.1, before `ci_glance` was added)
 
 Every run is a fresh `pi -p` process with extension, skill, context-file and prompt-template discovery turned off and `--offline` set, so your own Pi setup doesn't leak in. The model is fixed per benchmark. The arms are interleaved and shuffled with a fixed seed, so neither always runs first.
 

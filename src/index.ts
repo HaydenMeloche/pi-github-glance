@@ -1,21 +1,31 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
-import { parseRef, prGlance, runGh } from "./pr.ts";
-
-async function repoFromCwd(cwd: string, signal?: AbortSignal) {
-	try {
-		const { execFile } = await import("node:child_process");
-		const url = await new Promise<string>((resolve, reject) =>
-			execFile("git", ["-C", cwd, "remote", "get-url", "origin"], { signal }, (err, out) => (err ? reject(err) : resolve(out))),
-		);
-		const m = url.trim().match(/github\.com[:/]([^/]+)\/([^/]+?)(?:\.git)?$/);
-		return m ? { owner: m[1], repo: m[2] } : undefined;
-	} catch {
-		return undefined;
-	}
-}
+import { ciGlance } from "./ci.ts";
+import { repoFromCwd, runGh } from "./github.ts";
+import { parseRef, prGlance } from "./pr.ts";
 
 export default function (pi: ExtensionAPI) {
+	pi.registerTool({
+		name: "ci_glance",
+		label: "CI glance",
+		description: "Summarize one GitHub Actions run by ID or the latest matching run, with job counts, failed steps and log excerpts. Read-only. Use pr_glance for all checks on a PR.",
+		promptSnippet: "Inspect a GitHub Actions run and failed job logs without a PR",
+		parameters: Type.Object({
+			repo: Type.Optional(Type.String({ pattern: "^[\\w.-]+/[\\w.-]+$", description: "owner/repo (defaults to the current GitHub origin)" })),
+			runId: Type.Optional(Type.Integer({ minimum: 1, description: "Run ID instead of filters" })),
+			branch: Type.Optional(Type.String()),
+			commit: Type.Optional(Type.String({ description: "Full commit SHA" })),
+			workflow: Type.Optional(Type.String({ description: "Workflow name, ID or file name" })),
+		}),
+		async execute(_id, { repo, ...selection }, signal, _onUpdate, ctx) {
+			const parts = repo?.split("/");
+			const ref = parts ? { owner: parts[0], repo: parts[1] } : await repoFromCwd(ctx.cwd, signal);
+			if (!ref) throw new Error("No GitHub origin found. Specify repo as owner/repo.");
+			const text = await ciGlance(ref, selection, runGh, signal);
+			return { content: [{ type: "text", text }], details: { ref, ...selection } };
+		},
+	});
+
 	pi.registerTool({
 		name: "pr_glance",
 		label: "PR glance",

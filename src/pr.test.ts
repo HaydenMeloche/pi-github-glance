@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { type Gh, parseRef, prGlance } from "./pr.ts";
+import type { Gh } from "./github.ts";
+import { parseRef, prGlance } from "./pr.ts";
 
 const fixture = JSON.parse(readFileSync(new URL("../test/fixture.json", import.meta.url), "utf8"));
 const calls: string[][] = [];

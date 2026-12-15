@@ -1,7 +1,7 @@
 {
   "name": "pi-pr-glance",
-  "version": "0.1.1",
-  "description": "One-call GitHub PR summary for Pi: failing checks with log tails, unresolved review threads, reviews, and Codex/Bugbot status.",
+  "version": "0.2.0",
+  "description": "Read-only summaries of GitHub pull requests and Actions runs for Pi, including failed job logs and unresolved reviews.",
   "type": "module",
   "keywords": [
     "pi-package",

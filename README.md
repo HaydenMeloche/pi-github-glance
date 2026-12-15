@@ -1,6 +1,11 @@
 # pi-pr-glance
 
-A [Pi](https://pi.dev) extension that adds one tool, `pr_glance`, which summarizes a GitHub pull request in a single call:
+A [Pi](https://pi.dev) extension with two read-only GitHub tools:
+
+- `pr_glance` checks merge readiness, reviews and CI across a pull request.
+- `ci_glance` inspects a single GitHub Actions run, including failed steps and job logs, without requiring a pull request.
+
+## Pull request details
 
 - state, branches, size, merge readiness and review decision, or who merged it and the merge commit
 - who it's waiting on (requested people and teams), auto-merge and merge queue status, and how many commits it's behind the base branch
@@ -19,11 +24,19 @@ pi install npm:pi-pr-glance
 pi install git:github.com/HaydenMeloche/pi-pr-glance
 ```
 
-Needs the [GitHub CLI](https://cli.github.com/) installed and logged in (`gh auth login`), and Node 22.6 or later. The tool uses `gh`'s login and is read-only.
+Requires Node 22.6 or later. Both tools use the [GitHub CLI](https://cli.github.com/) login (`gh auth login`).
 
 To try it without installing: `pi -e npm:pi-pr-glance`.
 
 ## Use
+
+### GitHub Actions
+
+Ask “Why did the latest CI workflow on main fail?” `ci_glance` looks up the newest run matching optional `branch`, `commit` (full SHA) and `workflow` filters. Use `runId` instead to inspect a specific run. `repo` defaults to the current GitHub origin or accepts `owner/repo`.
+
+The result covers **one run**, not all workflows on the commit. It includes the run URL, job counts by status, pending jobs, failed steps and log excerpts for up to three failed jobs. For checks across a PR, use `pr_glance`.
+
+### Pull requests
 
 Ask about a PR and the agent calls `pr_glance` on its own:
 
@@ -71,7 +84,9 @@ bots:
 
 Right after a push, before CI has started on the new commit, the checks line says so instead of reporting a pass.
 
-## Benchmark
+## Benchmarks
+
+See the [GitHub Actions benchmarks](bench/glance.md) for end-to-end token usage, latency, accuracy and a comparison with GitHub MCP's capabilities.
 
 On six fake PRs answered against a mock GitHub CLI, `pr_glance` cut the time to an answer by 29% and tokens by 26%, and got every ready-to-merge verdict and key fact right, against 88% of verdicts and 93% of facts without it.
 
