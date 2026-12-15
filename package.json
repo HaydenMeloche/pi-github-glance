@@ -1,5 +1,5 @@
 {
-  "name": "pi-pr-glance",
+  "name": "pi-github-glance",
   "version": "0.2.0",
   "description": "Read-only summaries of GitHub pull requests and Actions runs for Pi, including failed job logs and unresolved reviews.",
   "type": "module",
@@ -16,7 +16,7 @@
   "author": "Hayden Meloche",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/HaydenMeloche/pi-pr-glance.git"
+    "url": "git+https://github.com/HaydenMeloche/pi-github-glance.git"
   },
   "files": [
     "src/*.ts",

@@ -6,7 +6,7 @@ Everything runs against a fake GitHub, so the numbers can be reproduced: every r
 
 ## Results
 
-Run on 2026-12-03 with `pi-pr-glance` 0.1.1: 48 runs (6 PRs × 2 arms × 4 runs) on `claude-code/claude-sonnet-5-5`, graded by `claude-code/claude-opus-5-5`. Every `gh` call in both arms succeeded. Prices used for cost: $5/M input, $25/M output, $0.50/M cache reads, $6.25/M cache writes.
+Run on 2026-12-03 with the original PR-only release (0.1.1): 48 runs (6 PRs × 2 arms × 4 runs) on `claude-code/claude-sonnet-5-5`, graded by `claude-code/claude-opus-5-5`. Every `gh` call in both arms succeeded. Prices used for cost: $5/M input, $25/M output, $0.50/M cache reads, $6.25/M cache writes.
 
 | Median per run | Without | With `pr_glance` | Change | 95% CI of mean change |
 |---|---|---|---|---|

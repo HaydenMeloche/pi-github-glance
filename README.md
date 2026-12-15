@@ -1,4 +1,4 @@
-# pi-pr-glance
+# pi-github-glance
 
 A [Pi](https://pi.dev) extension with two read-only GitHub tools:
 
@@ -19,14 +19,14 @@ Without it, an agent checking a PR chains `gh pr view`, `gh pr checks`, `gh run 
 ## Install
 
 ```bash
-pi install npm:pi-pr-glance
+pi install npm:pi-github-glance
 # or from GitHub
-pi install git:github.com/HaydenMeloche/pi-pr-glance
+pi install git:github.com/HaydenMeloche/pi-github-glance
 ```
 
 Requires Node 22.6 or later. Both tools use the [GitHub CLI](https://cli.github.com/) login (`gh auth login`).
 
-To try it without installing: `pi -e npm:pi-pr-glance`.
+To try it without installing: `pi -e npm:pi-github-glance`.
 
 ## Use
 
